@@ -1,10 +1,10 @@
-import { motion as Motion } from "framer-motion";
+﻿import { motion as Motion } from "framer-motion";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 
 const projects = [
    {
     id: 3,
-    title: "QuickPool",
+    title: "QuickPool Ride",
     eyebrow: "Ride-Sharing Platform",
     desc: "A full-stack ride-sharing platform built with React and Java Spring Boot, enabling users to offer rides and find available trips. Features JWT-based authentication, secure REST APIs, role-based access control, and MySQL database integration for reliable ride and booking management.",
     links: [
