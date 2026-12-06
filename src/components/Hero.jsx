@@ -13,7 +13,7 @@ export default function Hero() {
           </div>
 
           <h1 className="max-w-3xl text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.25rem]">
-            Hi, I’m <span className="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-violet-500 bg-clip-text text-transparent">Mohd Amer.</span>
+            Hi, I’m <span className="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-violet-500 bg-clip-text text-transparent"><br />Mohd Amer</span>
           </h1>
 
           <p className="mt-6 text-xl font-bold text-slate-800 dark:text-zinc-200 sm:text-2xl">
