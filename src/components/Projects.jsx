@@ -1,129 +1,167 @@
-import { useState } from "react";
+import { motion as Motion } from "framer-motion";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
+
+const projects = [
+   {
+    id: 3,
+    title: "QuickPool",
+    eyebrow: "Ride-Sharing Platform",
+    desc: "A full-stack ride-sharing platform built with React and Java Spring Boot, enabling users to offer rides and find available trips. Features JWT-based authentication, secure REST APIs, role-based access control, and MySQL database integration for reliable ride and booking management.",
+    links: [
+      {
+        label: "Frontend code",
+        url: "https://github.com/TheMohdAmer/QuickPool-Frontend",
+      },
+      {
+        label: "Backend code",
+        url: "https://github.com/TheMohdAmer/QuickPoolRide-Backend",
+      },
+    ],
+    tech: [
+      "React",
+      "Redux Toolkit",
+      "Ant Design",
+      "Axios",
+      "TanStack Query",
+
+      "Tailwind CSS",
+      "Java",
+      "Spring Boot",
+      "Hibernate",
+      "MySQL",
+    ],
+    category: "FullStack",
+    image: "/quickpool-preview.png",
+  },
+  {
+    id: 2,
+    title: "Real-Time Chat",
+    eyebrow: "Communication Platform",
+    desc: "A real-time messaging application built with React and Java, featuring WebSocket-based bidirectional communication for instant message delivery. Implements Jetty server, JDBI for database operations, MySQL for persistent message storage, and HikariCP for efficient database connection management.",
+    links: [
+      {
+        label: "View code",
+        url: "https://github.com/TheMohdAmer/Projects/tree/main/ChatApp",
+      },
+    ],
+    tech: [
+      "React",
+      "Redux Toolkit",
+      "Ant Design",
+      "AG Grid",
+      "WebSockets",
+      "Java",
+      "Jetty",
+      "JDBI",
+      "Flyway",
+      "HikariCP",
+      "MySQL"
+    ],
+    category: "FullStack",
+    image: "/Real-Time ChatApp 3D Illustration.png",
+  },
+  {
+    id: 1,
+    title: "Inventory Dashboard",
+    eyebrow: "Operations & Analytics",
+    desc: "A responsive inventory management dashboard featuring searchable tables, interactive ECharts visualizations, and role-based access. Built with React, Ant Design, AG Grid, Redux Toolkit, and TanStack Query for efficient data management and API integration.",
+    links: [
+      {
+        label: "View code",
+        url: "https://github.com/TheMohdAmer/Inventory-Dashboard",
+      },
+    ],
+    live: "https://inventory-dashboard-q16n.vercel.app/",
+    tech: [
+      "React",
+      "Redux Toolkit",
+      "Ant Design",
+      "AG Grid",
+      "TanStack Query",
+      "AG Grid",
+      "ECharts",
+    ],
+    category: "Frontend",
+    image: "/Inventory Hub Dashboard Showcase.png",
+  }
+ 
+];
 
 export default function Projects() {
-  const [filter, setFilter] = useState("All");
-
-  const projects = [
-    {
-      id: 1,
-      title: "Inventory Dashboard",
-      desc: "Developed an inventory dashboard for managing products, tracking stock levels, and visualizing data through interactive charts and reports. Implemented admin and user authentication, built dynamic tables using Ant Design and AG Grid, and integrated ECharts with backend APIs for real-time, scalable performance.",
-      link: "https://github.com/TheMohdAmer/Inventory-Dashboard",
-      live: "https://inventory-dashboard-q16n.vercel.app/",
-      tech: ["React", "Redux Toolkit", "Ant Design"],
-      category: "Frontend",
-      image: "../inventory_dashboard_bg.png",
-    },
-    {
-      id: 2,
-      title: "Chat Application",
-      desc: "Developed a real-time chat application for seamless one-to-one messaging with instant updates and a responsive UI built using React and Redux Toolkit. Integrated Node.js APIs with MySQL database to handle user data and messages efficiently, ensuring scalable and smooth performance.",
-      link: "https://github.com/TheMohdAmer/Projects/tree/main/ChatApp",
-      tech: [
-        "React",
-        "Ant Design",
-        "Redux Toolkit",
-        "WebSockets",
-        "Node Js [ APIs ]",
-        "Java [ Logic ]",
-        "MySQL",
-      ],
-      category: "FullStack",
-      image: "../Chat_Application_bg_Image.png",
-    },
-  ];
-
-  const categories = ["All", "Frontend", "Backend", "FullStack"];
-
-  const filtered =
-    filter === "All" ? projects : projects.filter((p) => p.category === filter);
-
   return (
-    <>
-      <div>
-        <section id="Projects" className="min-h-screen py-12 px-4 md:px-6">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold">Recent Projects</h2>
+    <section id="Projects" className="px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        <p className="section-kicker">Selected work</p>
+        <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+          Projects
+        </h2>
 
-            {/* GRID */}
-            <div className="mt-6 md:mt-10 grid md:grid-cols-2 gap-6">
-              {filtered.map((p) => (
-                <div
-                  key={p.id}
-                  onClick={() => onSelect(p)}
-                  className="p-6 md:p-10 pb-10 rounded-2xl border border-zinc-200 dark:border-zinc-800 
-      bg-[#DCD6f7] dark:bg-[#000022] 
-      hover:shadow-lg hover:scale-[1.04] 
-      transition duration-300"
-                >
-                  {/* CONTENT */}
-                  <h3 className="text-2xl font-semibold mb-6 ">{p.title}</h3>
-
-                  <p className="mt-6 text-md text-justify">{p.desc}</p>
-                  <div className="mt-6 mb-2 flex justify-end gap-4">
-                    {p.live && (
-                      <a
-                        href={p.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="
-        px-4 py-1 rounded-sm
-        bg-purple-600
-        text-white
-        font-medium
-        shadow-md
-        hover:bg-purple-500
-        hover:shadow-lg
-        active:scale-95
-        transition-all duration-300
-        dark:bg-[#5B21B3]
-        dark:hover:bg-[#000040]
-        dark:hover:text-yellow-500
-      "
-                      >
-                        Live Demo
-                      </a>
-                    )}
-
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {projects.map((project, index) => (
+            <Motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              viewport={{ once: true }}
+              className="card group flex h-full flex-col overflow-hidden rounded-b-3xl"
+            >
+              <div className="relative aspect-[16/9] overflow-hidden border-b border-slate-200/70 bg-slate-100 dark:border-zinc-800">
+                <img
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/25 to-transparent" />
+              </div>
+              <div className="flex flex-1 flex-col p-5 md:p-6">
+                <p className="text-xs font-extrabold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+                  {project.eyebrow}
+                </p>
+                <h3 className="mt-2 text-2xl font-black tracking-tight">
+                  {project.title}
+                </h3>
+                <p className="mt-4 flex-1 text-sm leading-7 text-slate-600 dark:text-zinc-400">
+                  {project.desc}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.tech.map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-md bg-violet-50 px-2.5 py-1 text-xs font-bold text-violet-700 dark:bg-violet-500/10 dark:text-violet-300"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  {project.live && (
                     <a
-                      href={p.link}
+                      href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="
-      px-3 py-1 rounded-sm
-      border border-purple-500
-      text-purple-600
-      font-medium
-      hover:bg-purple-500
-      hover:text-white
-      active:scale-95
-      transition-all duration-300
-      dark:text-purple-400
-      dark:border-purple-400
-      dark:hover:bg-[#000040]
-      dark:hover:text-white
-    "
+                      className="focus-ring inline-flex h-10 items-center gap-2 rounded-lg bg-violet-600 px-4 text-sm font-bold text-white transition hover:bg-violet-700"
                     >
-                      View Code
+                      Live demo <FiArrowUpRight />
                     </a>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2 mt-4">
-                    {p.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="text-xs px-4 py-2 rounded bg-purple-500/10 text-purple-600  dark:text-yellow-500"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                  )}
+                  {project.links.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="focus-ring inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 px-4 text-sm font-bold text-slate-700 transition hover:border-violet-400 hover:text-violet-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-violet-500 dark:hover:text-violet-300"
+                    >
+                      <FiGithub /> {link.label}
+                    </a>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
+              </div>
+            </Motion.article>
+          ))}
+        </div>
       </div>
-    </>
+    </section>
   );
 }

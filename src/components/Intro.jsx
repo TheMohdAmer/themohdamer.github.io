@@ -1,95 +1,106 @@
-// components/Intro.jsx
-import { motion } from "framer-motion";
+import { motion as Motion, useReducedMotion } from "framer-motion";
+
+const journey = ["HTML, CSS & JavaScript", "React & component systems", "Redux Toolkit & TanStack Query", "Java, Spring & Spring Boot", "REST APIs & databases", "Scalable microservices"];
 
 export default function Intro() {
+  const reduceMotion = useReducedMotion();
+  const reveal = reduceMotion
+    ? {}
+    : { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 } };
+
   return (
-    <section id="About" className="py-6 px-4 md:py-2 md:px-1">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          // className="p-2 pb-6 md:p-8 md:pb-10 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[#DCD6F7] 
-          //   dark:bg-[#000020] hover:shadow-lg hover:scale-[1.01] transition duration-300"
-        >
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-8">About Me</h2>
-          <div
-            className="p-6 rounded-2xl bg-[#DCD6f7] dark:bg-[#000018] border border-zinc-200 dark:border-zinc-800 
-      hover:shadow-lg hover:scale-[1.04] 
-      transition duration-300"
+    <section id="About" className="px-5 py-20 md:px-8 md:py-28">
+      <Motion.div {...reveal} transition={{ duration: 0.55 }} viewport={{ once: true, amount: 0.15 }} className="mx-auto max-w-7xl">
+        <p className="section-kicker">About me</p>
+        <div className="mt-3 grid gap-8 lg:grid-cols-[1fr_.72fr]">
+          <div>
+            <h2 className="max-w-3xl text-3xl font-black tracking-tight sm:text-4xl">Building thoughtful software, from interface to infrastructure.</h2>
+            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-600 dark:text-zinc-400">
+              I’m a full-stack developer who enjoys turning real-world problems into maintainable applications. My approach combines strong visual interfaces with reliable backend architecture and a careful attention to performance.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              ["4+", "Years of learning"],
+              ["10+", "Core technologies"],
+            ].map(([value, label], index) => (
+              <Motion.div
+                key={label}
+                className="card rounded-2xl p-5"
+                initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.45, delay: 0.15 + index * 0.12 }}
+                viewport={{ once: true, amount: 0.5 }}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+              >
+                <Motion.p
+                  className="text-3xl font-black text-violet-600 dark:text-violet-400"
+                  initial={reduceMotion ? false : { opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4, delay: 0.28 + index * 0.12 }}
+                  viewport={{ once: true }}
+                >
+                  {value}
+                </Motion.p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">{label}</p>
+              </Motion.div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <Motion.div
+            className="card rounded-3xl p-6 md:p-8"
+            initial={reduceMotion ? false : { opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.55, delay: 0.12 }}
+            viewport={{ once: true, amount: 0.25 }}
           >
-            <h3 className="text-md text-zinc-600 dark:text-zinc-400">
-              I am a full-stack developer who enjoys building complete web
-              applications from frontend to backend. I focus on writing clean
-              and structured code, ensuring that applications are easy to
-              maintain and scale.
-              <br />I like working on real-world problems and designing systems
-              step by step, from user interface to backend logic and data
-              handling. <br />I prefer a practical approach to development,
-              learning by building and improving through hands-on experience.
-            </h3>
-          </div>
-
-          {/* GRID */}
-          <div className="mt-6 grid md:grid-cols-2 gap-8 ">
-            {/* ABOUT */}
-
-            {/* JOURNEY */}
-            <div
-              className="p-6 md:p-10 rounded-2xl bg-[#DCD6f7] dark:bg-[#000018] border border-zinc-200 dark:border-zinc-800 
-      hover:shadow-lg hover:scale-[1.04] 
-      transition duration-300"
-            >
-              <h3 className="font-semibold mb-4">My Journey</h3>
-
-              <ul className="grid  gap-3 text-zinc-600 dark:text-zinc-400 text-md">
-                <li>
-                  • Started with HTML, CSS, and JavaScript, building basic web
-                  interfaces
-                </li>
-                <li>
-                  • Built dynamic applications using React and component-based
-                  architecture
-                </li>
-                <li>
-                  • Implemented state management using Redux Toolkit and handled
-                  server state with TanStack Query
-                </li>
-                <li>
-                  • Developed backend systems using Java, Spring, and Spring
-                  Boot
-                </li>
-                <li>• Built REST APIs using Spring Boot and Node.js</li>
-                <li>
-                  • Worked with MySQL and MongoDB for data storage and
-                  management
-                </li>
-                <li>
-                  • Explored scalable system design using microservices
-                  architecture
-                </li>
-              </ul>
+            <p className="text-sm font-extrabold uppercase tracking-widest text-slate-400">My journey</p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {journey.map((item, index) => (
+                <Motion.div
+                  key={item}
+                  className="flex items-start gap-3 rounded-xl bg-slate-50 p-3 text-sm font-semibold text-slate-700 dark:bg-zinc-900/70 dark:text-zinc-300"
+                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.2 + index * 0.06 }}
+                  viewport={{ once: true }}
+                  whileHover={reduceMotion ? undefined : { x: 3 }}
+                >
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-100 text-[10px] text-violet-700 dark:bg-violet-500/10 dark:text-violet-300">{index + 1}</span>
+                  {item}
+                </Motion.div>
+              ))}
             </div>
-
-            {/* CURRENT FOCUS */}
-            <div
-              className="p-6 md:p-10 rounded-2xl bg-[#DCD6f7] dark:bg-[#000018] border border-zinc-200 dark:border-zinc-800 pb-10 
-      hover:shadow-lg hover:scale-[1.04] 
-      transition duration-300"
-            >
-              <h3 className="font-semibold mb-4">Current Focus</h3>
-
-              <ul className="grid  gap-3 text-zinc-600 dark:text-zinc-400 text-md">
-                <li>• Building full-stack applications</li>
-                <li>• Improving performance and API efficiency</li>
-                <li>• Writing clean, maintainable code</li>
-                <li>• Strengthening system design understanding</li>
-              </ul>
-            </div>
-          </div>
-        </motion.div>
-      </div>
+          </Motion.div>
+          <Motion.div
+            className="card rounded-3xl p-6 md:p-8"
+            initial={reduceMotion ? false : { opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.55, delay: 0.18 }}
+            viewport={{ once: true, amount: 0.25 }}
+          >
+            <p className="text-sm font-extrabold uppercase tracking-widest text-slate-400">Current focus</p>
+            <ul className="mt-6 space-y-4 text-sm leading-7 text-slate-600 dark:text-zinc-400">
+              {["Building complete, user-centered applications", "Writing clean, testable, maintainable code", "Improving API efficiency and system performance", "Deepening system design and architecture knowledge"].map((item, index) => (
+                <Motion.li
+                  key={item}
+                  className="flex gap-3"
+                  initial={reduceMotion ? false : { opacity: 0, x: 10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.35, delay: 0.24 + index * 0.07 }}
+                  viewport={{ once: true }}
+                >
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500" />
+                  {item}
+                </Motion.li>
+              ))}
+            </ul>
+          </Motion.div>
+        </div>
+      </Motion.div>
     </section>
   );
 }
+

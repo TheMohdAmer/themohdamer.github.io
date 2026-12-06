@@ -1,11 +1,9 @@
-import Home from "./pages/Home";
+﻿import Home from "./pages/Home";
 
 export default function App() {
-  return <>
-  <div className="bg-[#F4EEFF] dark:bg-[#000019] text-black dark:text-white min-h-screen">
-
-  {/* <div className="bg-[#25450] bg-[image:var(--bg-fancy)]"> */}
-    <Home />
-  </div>
-  </>;
+  return (
+    <div className="app-shell min-h-screen text-slate-950 antialiased dark:text-slate-100">
+      <Home />
+    </div>
+  );
 }

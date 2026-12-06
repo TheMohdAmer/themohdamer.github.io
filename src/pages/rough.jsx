@@ -1,12 +1,12 @@
-// components/Intro.jsx
-import { motion } from "framer-motion";
+﻿// components/Intro.jsx
+import { motion as Motion } from "framer-motion";
 
 export default function Intro() {
   return (
     <section id="About" className="py-16 md:py-20 px-4 md:px-6">
       <div className="max-w-7xl mx-auto">
 
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -25,7 +25,7 @@ export default function Intro() {
             </p>
 
             <p className="mt-4 text-zinc-600 dark:text-zinc-400">
-              I enjoy working across the entire development pipeline — from designing
+              I enjoy working across the entire development pipeline â€” from designing
               clean user interfaces to building efficient backend systems and APIs.
             </p>
 
@@ -36,7 +36,7 @@ export default function Intro() {
 
           </div>
 
-        </motion.div>
+        </Motion.div>
       </div>
     </section>
   );

@@ -1,9 +1,9 @@
-// components/SectionCard.jsx
-import { motion } from "framer-motion";
+﻿// components/SectionCard.jsx
+import { motion as Motion } from "framer-motion";
 
 export default function SectionCard({ id, title, children, skills }) {
   return (
-    <motion.div
+    <Motion.div
       id={id}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -22,7 +22,7 @@ export default function SectionCard({ id, title, children, skills }) {
         {children}
       </div>
 
-      {/* 🔥 SKILLS TAGS */}
+      {/* ðŸ”¥ SKILLS TAGS */}
       <div className="flex flex-wrap gap-2 mt-6 ">
         {skills?.map((skill) => (
           <span
@@ -34,6 +34,6 @@ export default function SectionCard({ id, title, children, skills }) {
           
         ))}
       </div>
-    </motion.div>
+    </Motion.div>
   );
 }

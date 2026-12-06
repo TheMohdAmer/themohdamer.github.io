@@ -1,61 +1,28 @@
+﻿import { motion as Motion } from "framer-motion";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
-import { motion } from "framer-motion";
+import { FiArrowUpRight } from "react-icons/fi";
 
 export default function Contact() {
   return (
-    <section id="Contact" className="py-0 md:py-40 px-0 md:px-6">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-2xl md:text-4xl font-bold mb-6 text-center py-6 text-zinc-900 dark:text-zinc-400">
-            Let's Connect
-          </h2>
-
-          <div>
-            <div className="flex flex items-center gap-5 md:gap-8 text-2xl text-zinc-400 justify-center py-10">
-              {/* Email */}
-              <a
-                href="mailto:mohdamer2957@gmail.com"
-                target="_blank"
-                className="p-4  rounded-full bg-[#DCD6F7] hover:bg-[#DCD6F7] dark:bg-[#000030] dark:hover:bg-[#000040] 
-          text-black dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-white transition duration-300 
-           hover:-translate-y-1"
-              >
-                <HiOutlineMail />
-              </a>
-
-              {/* GitHub */}
-              <a
-                href="https://github.com/TheMohdAmer"
-                target="_blank"
-                rel="Error 404"
-                className="p-4 rounded-full bg-[#DCD6F7] hover:bg-[#DCD6F7] dark:bg-[#000030] dark:hover:bg-[#000040] 
-          text-black dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-white transition duration-300 
-           hover:-translate-y-1"
-              >
-                <FaGithub />
-              </a>
-
-              {/* LinkedIn */}
-              <a
-                href="https://linkedin.com/in/mohdamer2957"
-                target="_blank"
-                rel="Error 404"
-                className="p-4 rounded-full bg-[#DCD6F9] hover:bg-[#DCD6F7] dark:bg-[#000030] dark:hover:bg-[#000040] 
-          text-black dark:text-zinc-400 dark:hover:text-white transition duration-300 
-           hover:-translate-y-1"
-              >
-                <FaLinkedinIn />
-              </a>
-            </div>
+    <section id="Contact" className="px-5 pb-8 pt-20 md:px-8 md:pt-28">
+      <Motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} viewport={{ once: true }} className="mx-auto max-w-7xl">
+        <div className="overflow-hidden rounded-3xl bg-slate-950 px-6 py-14 text-center text-white md:px-10 md:py-20">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-violet-400">Let’s work together</p>
+          <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-black tracking-tight sm:text-5xl">Have a project in mind or an opportunity to discuss?</h2>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">I’m open to full-stack roles, freelance projects, and collaborations with teams who value thoughtful engineering.</p>
+          <a href="mailto:mohdamer2957@gmail.com" className="focus-ring mx-auto mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-violet-600 px-5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-violet-500">
+            Start a conversation <FiArrowUpRight />
+          </a>
+          <div className="mt-9 flex justify-center gap-3">
+            <a href="mailto:mohdamer2957@gmail.com" aria-label="Email Mohd Amer" className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:border-violet-400 hover:text-violet-300"><HiOutlineMail size={20} /></a>
+            <a href="https://github.com/TheMohdAmer" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:border-violet-400 hover:text-violet-300"><FaGithub size={18} /></a>
+            <a href="https://linkedin.com/in/mohdamer2957" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:border-violet-400 hover:text-violet-300"><FaLinkedinIn size={18} /></a>
           </div>
-        </motion.div>
-      </div>
+        </div>
+        <footer className="flex flex-col items-center justify-between gap-3 py-7 text-xs text-slate-500 dark:text-zinc-500 sm:flex-row"><p>© {new Date().getFullYear()} Mohd Amer. All rights reserved.</p><a href="#Home" className="focus-ring font-bold hover:text-violet-600 dark:hover:text-violet-400">Back to top ↑</a></footer>
+      </Motion.div>
     </section>
   );
 }
+
